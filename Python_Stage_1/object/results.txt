@@ -1,0 +1,4 @@
+Trade 1: WIN
+Trade 2: LOSS
+Trade 3: WIN
+Trade 4: WIN

@@ -1,0 +1,55 @@
+# class Trade:
+#     def __init__(self, direction, entry, stop, target):
+#         self.direction = direction
+#         self.entry = entry
+#         self.stop = stop
+#         self.target = target
+
+
+# trade_1 = Trade("LONG", 5000, 4980, 5060)
+# trade_2 = Trade("SHORT", 5100, 5120, 5070)
+
+# print(trade_1.direction)
+# print(trade_2.entry)
+
+
+class Trade:
+    def __init__(self, direction, entry, stop, target, result):
+        self.direction = direction
+        self.entry = entry
+        self.stop = stop
+        self.target = target
+        self.result = result
+
+    def calculate_rr(self):
+        risk = abs(self.entry - self.stop)
+        reward = abs(self.target - self.entry)
+        return reward / risk
+
+    def is_winner(self):
+        return self.result == "WIN"
+
+    def __str__(self):
+        return (
+            f"{self.direction} | Entry: {self.entry} | "
+            f"Stop: {self.stop} | Target: {self.target}"
+        )
+
+
+# Create 3 trades
+trade_1 = Trade("LONG", 5000, 4980, 5060, "WIN")
+trade_2 = Trade("SHORT", 5100, 5120, 5070, "LOSS")
+trade_3 = Trade("LONG", 4950, 4930, 4990, "WIN")
+
+
+# Put the trades into a list
+trades = [trade_1, trade_2, trade_3]
+
+
+# Loop through the trades
+for trade in trades:
+    print(
+        f"{trade} | "
+        f"R:R: {trade.calculate_rr():.1f} | "
+        f"Winner: {trade.is_winner()}"
+    )
